@@ -1,53 +1,47 @@
-# Miscellaneous
-*.class
+# Secrets
+.env
+
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+
+# Android/local config
+android/key.properties
+local.properties
+*.jks
+*.keystore
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# IDE/editor
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS/misc
+.DS_Store
 *.log
+*.class
 *.pyc
 *.swp
-.DS_Store
 .atom/
 .buildlog/
 .history
 .svn/
 migrate_working_dir/
 
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
-.idea/
-
-# VS Code
-.vscode/
-
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.pub-cache/
-.pub/
-/build/
-
-# Symbolication related
+# Symbolication and obfuscation
 app.*.symbols
-
-# Obfuscation related
 app.*.map.json
-
-# Android Studio build artifacts
-/android/app/debug
-/android/app/profile
-/android/app/release
-
-# Android signing and local config
-android/key.properties
-local.properties
-*.jks
-*.keystore
-
-# Environment secrets
-.env
 
 # Firebase local logs and cache
 firebase-debug.log
@@ -56,5 +50,5 @@ firebase-debug.log
 # Flutter SDK (do not commit a local clone)
 /flutter/
 
-# Cursor IDE
+# Cursor
 .cursor/

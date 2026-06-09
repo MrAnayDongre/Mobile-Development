@@ -12,7 +12,7 @@ The image above shows the main TripMuse flow from authentication to dashboard, A
 
 TripMuse puts trip planning in one place instead of scattered notes and screenshots.
 
-- Users can sign up and log in with email and password.
+- Users can sign up and log in.
 - Each user has their own trip dashboard.
 - Users can create trips and view saved trips.
 - Users can generate a structured AI itinerary from destination, dates, budget, travel style, interests, and notes.
@@ -46,17 +46,6 @@ TripMuse puts trip planning in one place instead of scattered notes and screensh
 ## App Flow
 
 Welcome/Login → Dashboard → AI Planner → Generate Itinerary → Save Trip → Trip Detail → Mark Activities Complete → My Trips/Profile
-
-## Project Structure
-
-```text
-lib/models/     Trip, itinerary, and user data classes
-lib/screens/    Welcome, auth, dashboard, trips, AI planner, profile
-lib/services/   Auth, Firestore trips, Groq AI, optional storage helpers
-lib/widgets/    Reusable cards, buttons, inputs, empty/loading states
-lib/theme/      Colors, typography, and shared styling
-lib/utils/      Validators and date formatting helpers
-```
 
 ## Backend Overview
 
@@ -92,11 +81,11 @@ users/{uid}/trips/{tripId}/itinerary/{itemId}
 
 ## About Firebase Storage
 
-Firebase Storage was planned for trip cover images, but it is **not used in the submitted Spark/no-cost demo**. Cloud Storage requires billing in this project setup, so image uploads are disabled in the app. Trips are created without cover photo uploads, and the UI uses default gradient placeholders when `imageUrl` is empty.
+Firebase Storage was planned for trip cover images, but the submitted demo stays on Firebase Spark/no-cost. Since Cloud Storage requires billing in this setup, image uploads are intentionally disabled in this version. The app uses default/local placeholders instead of requiring uploads.
 
 ## Groq AI Setup
 
-TripMuse uses Groq Cloud for itinerary generation. The API key must be kept in a local `.env` file and must never be committed.
+TripMuse uses Groq Cloud for itinerary generation. The Groq API key is loaded from a local `.env` file and must never be committed.
 
 ```bash
 cp .env.example .env
@@ -109,6 +98,8 @@ GROQ_API_KEY=your_groq_api_key_here
 ```
 
 The app uses strict structured output with a JSON Schema so AI responses are easier to parse reliably inside Flutter.
+
+For production, Groq requests should go through a backend or cloud function so the API key is not bundled into the client app.
 
 ## Firebase Setup
 
@@ -156,26 +147,21 @@ Release APK path:
 build/app/outputs/flutter-apk/app-release.apk
 ```
 
+## Known Limitations
+
+- The Groq API key is loaded from a local `.env` file for this class demo.
+- For production, AI requests should go through a backend or cloud function so API keys are never bundled inside a client app.
+- Firebase Storage image uploads are disabled/avoided for the Spark demo.
+- The app focuses on Firebase Auth, Firestore, and Groq itinerary generation.
+- Test coverage is basic and can be expanded later.
+
 ## Security Notes
 
 - `.env` is ignored by Git.
-- The real Groq API key is not committed.
 - `.env.example` is safe to commit.
-- Firebase client configuration is required for FlutterFire and is not treated like a private server secret.
+- The real Groq API key is not committed.
+- Firebase client configuration is required by FlutterFire.
 - Firestore rules should be reviewed before production use.
-
-## Demo Notes
-
-For the course demo, the app uses Firebase Auth, Firestore, and Groq AI generation. Firebase Storage is not part of the live demo flow and remains optional for future work on a paid plan.
-
-## Known Limitations
-
-- The Groq API key is loaded from a local `.env` file for this class demo. The real key is ignored by Git and should never be committed.
-- For a production app, AI requests should go through a backend or cloud function so API keys are never bundled inside a client app.
-- Firebase Storage image uploads were planned for trip cover photos, but this submitted demo stays on Firebase Spark/no-cost. Since Cloud Storage requires billing in this setup, image uploads are intentionally disabled in the app.
-- The submitted version uses default gradient placeholders instead of requiring uploads. Storage is planned/optional, not integrated into the live Spark demo.
-- The app currently focuses on Firebase Auth, Firestore, and Groq-powered itinerary generation.
-- The project has basic test coverage; more widget and service tests could be added in the future.
 
 ## Author
 

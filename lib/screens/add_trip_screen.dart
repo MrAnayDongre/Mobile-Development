@@ -38,7 +38,9 @@ class _AddTripScreenState extends State<AddTripScreen> {
   Future<void> _pickDate({required bool isStart}) async {
     final initial = isStart
         ? (_startDate ?? DateTime.now())
-        : (_endDate ?? _startDate ?? DateTime.now().add(const Duration(days: 3)));
+        : (_endDate ??
+            _startDate ??
+            DateTime.now().add(const Duration(days: 3)));
 
     final picked = await showDatePicker(
       context: context,
@@ -117,27 +119,37 @@ class _AddTripScreenState extends State<AddTripScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                height: 120,
                 width: double.infinity,
+                padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   gradient: AppTheme.placeholderGradient,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
-                      Icons.explore_outlined,
-                      size: 36,
+                      Icons.image_not_supported_outlined,
+                      size: 32,
                       color: Colors.white.withValues(alpha: 0.9),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 12),
                     Text(
-                      'Default trip cover placeholder',
+                      'Cover images are disabled for this Spark demo.',
+                      textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.9),
-                        fontWeight: FontWeight.w500,
+                        color: Colors.white.withValues(alpha: 0.95),
+                        fontWeight: FontWeight.w600,
                         fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Trip photos can be added later when Firebase Storage is enabled.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.85),
+                        fontSize: 13,
+                        height: 1.4,
                       ),
                     ),
                   ],
@@ -241,9 +253,7 @@ class _DateField extends StatelessWidget {
               border: Border.all(color: Colors.grey.shade300),
             ),
             child: Text(
-              value != null
-                  ? DateHelpers.formatDate(value!)
-                  : 'Select date',
+              value != null ? DateHelpers.formatDate(value!) : 'Select date',
               style: TextStyle(
                 color: value != null
                     ? AppTheme.textPrimary
