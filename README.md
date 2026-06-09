@@ -2,6 +2,8 @@
 
 TripMuse is a Flutter travel planning app that helps users create trips, organize day-by-day itineraries, and generate AI-powered travel plans. It was built as a capstone project for CS4750 Mobile Application Development.
 
+##### Use on-screen keyboard
+
 ## Screenshots
 
 ![TripMuse UI Flow](assets/screenshots/tripmuse_ui_flow_one_pager.png)
