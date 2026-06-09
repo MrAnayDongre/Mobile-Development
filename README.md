@@ -49,7 +49,7 @@ Welcome/Login → Dashboard → AI Planner → Generate Itinerary → Save Trip 
 
 ## Project Structure
 
-```
+```text
 lib/models/     Trip, itinerary, and user data classes
 lib/screens/    Welcome, auth, dashboard, trips, AI planner, profile
 lib/services/   Auth, Firestore trips, Groq AI, optional storage helpers
@@ -62,7 +62,7 @@ lib/utils/      Validators and date formatting helpers
 
 The app uses Firebase Auth and Cloud Firestore. Each signed-in user only reads and writes their own data.
 
-```
+```text
 users/{uid}
   name
   email
@@ -104,7 +104,7 @@ cp .env.example .env
 
 Then edit `.env`:
 
-```
+```text
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
@@ -117,15 +117,15 @@ The app uses strict structured output with a JSON Schema so AI responses are eas
 3. Create a Cloud Firestore database.
 4. Install FlutterFire CLI if needed:
 
-```bash
-dart pub global activate flutterfire_cli
-```
+   ```bash
+   dart pub global activate flutterfire_cli
+   ```
 
 5. Configure FlutterFire:
 
-```bash
-flutterfire configure --platforms=android,web --android-package-name=com.tripmuse.tripmuse
-```
+   ```bash
+   flutterfire configure --platforms=android,web --android-package-name=com.tripmuse.tripmuse
+   ```
 
 `firebase_options.dart` is included because it is needed by FlutterFire.
 
@@ -152,7 +152,7 @@ flutter build apk --release
 
 Release APK path:
 
-```
+```text
 build/app/outputs/flutter-apk/app-release.apk
 ```
 

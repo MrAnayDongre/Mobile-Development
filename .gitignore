@@ -35,7 +35,7 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
+# Android Studio build artifacts
 /android/app/debug
 /android/app/profile
 /android/app/release
@@ -48,6 +48,10 @@ local.properties
 
 # Environment secrets
 .env
+
+# Firebase local logs and cache
+firebase-debug.log
+.firebase/
 
 # Flutter SDK (do not commit a local clone)
 /flutter/
