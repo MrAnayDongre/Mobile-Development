@@ -92,7 +92,7 @@ users/{uid}/trips/{tripId}/itinerary/{itemId}
 
 ## About Firebase Storage
 
-Firebase Storage was planned for trip cover images, but the submitted demo stays on the Firebase Spark/no-cost plan. Since Cloud Storage requires upgrading billing, Storage is optional in this version and the app uses default/local placeholders instead of requiring uploads.
+Firebase Storage was planned for trip cover images, but it is **not used in the submitted Spark/no-cost demo**. Cloud Storage requires billing in this project setup, so image uploads are disabled in the app. Trips are created without cover photo uploads, and the UI uses default gradient placeholders when `imageUrl` is empty.
 
 ## Groq AI Setup
 
@@ -166,7 +166,16 @@ build/app/outputs/flutter-apk/app-release.apk
 
 ## Demo Notes
 
-For the course demo, the app uses Firebase Auth, Firestore, and Groq AI generation. Storage is intentionally optional to keep the project on Spark/no-cost.
+For the course demo, the app uses Firebase Auth, Firestore, and Groq AI generation. Firebase Storage is not part of the live demo flow and remains optional for future work on a paid plan.
+
+## Known Limitations
+
+- The Groq API key is loaded from a local `.env` file for this class demo. The real key is ignored by Git and should never be committed.
+- For a production app, AI requests should go through a backend or cloud function so API keys are never bundled inside a client app.
+- Firebase Storage image uploads were planned for trip cover photos, but this submitted demo stays on Firebase Spark/no-cost. Since Cloud Storage requires billing in this setup, image uploads are intentionally disabled in the app.
+- The submitted version uses default gradient placeholders instead of requiring uploads. Storage is planned/optional, not integrated into the live Spark demo.
+- The app currently focuses on Firebase Auth, Firestore, and Groq-powered itinerary generation.
+- The project has basic test coverage; more widget and service tests could be added in the future.
 
 ## Author
 

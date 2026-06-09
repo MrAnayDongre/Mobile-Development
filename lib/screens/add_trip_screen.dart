@@ -1,8 +1,4 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import '../services/auth_service.dart';
-import '../services/storage_service.dart';
 import '../services/trip_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/date_helpers.dart';
@@ -25,12 +21,9 @@ class _AddTripScreenState extends State<AddTripScreen> {
   final _budgetController = TextEditingController(text: 'Medium');
   final _notesController = TextEditingController();
   final _tripService = TripService();
-  final _storageService = StorageService();
-  final _authService = AuthService();
 
   DateTime? _startDate;
   DateTime? _endDate;
-  File? _coverImage;
   bool _isSaving = false;
 
   @override
@@ -68,13 +61,6 @@ class _AddTripScreenState extends State<AddTripScreen> {
     }
   }
 
-  Future<void> _pickImage() async {
-    final file = await _storageService.pickImage();
-    if (file != null) {
-      setState(() => _coverImage = file);
-    }
-  }
-
   Future<void> _saveTrip() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -96,20 +82,6 @@ class _AddTripScreenState extends State<AddTripScreen> {
         budget: _budgetController.text.trim(),
         notes: _notesController.text.trim(),
       );
-
-      if (_coverImage != null) {
-        final userId = _authService.currentUser?.uid;
-        if (userId != null) {
-          final imageUrl = await _storageService.uploadTripCoverImage(
-            userId: userId,
-            tripId: tripId,
-            imageFile: _coverImage!,
-          );
-          final trips = await _tripService.getTripsStream().first;
-          final trip = trips.firstWhere((t) => t.id == tripId);
-          await _tripService.updateTrip(trip.copyWith(imageUrl: imageUrl));
-        }
-      }
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -144,53 +116,31 @@ class _AddTripScreenState extends State<AddTripScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              GestureDetector(
-                onTap: _pickImage,
-                child: Container(
-                  height: 160,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    gradient: _coverImage == null
-                        ? AppTheme.placeholderGradient
-                        : null,
-                    borderRadius: BorderRadius.circular(16),
-                    image: _coverImage != null
-                        ? DecorationImage(
-                            image: FileImage(_coverImage!),
-                            fit: BoxFit.cover,
-                          )
-                        : null,
-                  ),
-                  child: _coverImage == null
-                      ? Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.add_photo_alternate_outlined,
-                              size: 40,
-                              color: Colors.white.withValues(alpha: 0.9),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Add cover photo (optional)',
-                              style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.9),
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ],
-                        )
-                      : Align(
-                          alignment: Alignment.bottomRight,
-                          child: Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: CircleAvatar(
-                              backgroundColor:
-                                  Colors.black.withValues(alpha: 0.5),
-                              child: const Icon(Icons.edit, color: Colors.white),
-                            ),
-                          ),
-                        ),
+              Container(
+                height: 120,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  gradient: AppTheme.placeholderGradient,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.explore_outlined,
+                      size: 36,
+                      color: Colors.white.withValues(alpha: 0.9),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Default trip cover placeholder',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.9),
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 24),
