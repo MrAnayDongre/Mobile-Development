@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "182699303136",
+    "project_id": "tripmuse-capstone-anay-2026",
+    "storage_bucket": "tripmuse-capstone-anay-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:182699303136:android:4eb333d485ec33e5b6f085",
+        "android_client_info": {
+          "package_name": "com.anaydongre.tripmuse"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA0iUZ6_fSO-LvkvQaBsVh0NrN1_URfS0g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:182699303136:android:9e4ffb8a45d1292db6f085",
+        "android_client_info": {
+          "package_name": "com.tripmuse.tripmuse"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA0iUZ6_fSO-LvkvQaBsVh0NrN1_URfS0g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
