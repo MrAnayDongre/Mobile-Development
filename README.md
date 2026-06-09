@@ -137,21 +137,49 @@ flutter emulators --launch Pixel_7_API_36
 flutter run -d emulator-5554
 ```
 
-## Building an APK
+## App Branding
+
+TripMuse includes a custom launcher icon and native splash screen generated from assets in `assets/branding/`.
+
+- Launcher icon: `assets/branding/tripmuse_icon.png`
+- Adaptive foreground: `assets/branding/tripmuse_icon_foreground.png`
+- Splash image: `assets/branding/tripmuse_splash.png`
+
+Regenerate branding after changing assets:
+
+```bash
+dart run flutter_launcher_icons
+dart run flutter_native_splash:create
+```
+
+## Building Release Artifacts
+
+Build a Play Store App Bundle:
+
+```bash
+flutter build appbundle --release
+```
+
+Build a release APK:
 
 ```bash
 flutter build apk --release
 ```
 
-Release APK path:
+Output paths:
 
 ```text
+build/app/outputs/bundle/release/app-release.aab
 build/app/outputs/flutter-apk/app-release.apk
 ```
 
+### Internal demo release note
+
+For class/internal testing, the local `.env` Groq key is bundled into release builds through Flutter assets. The key is not committed to GitHub. For production, move Groq calls to a backend or cloud function so the key is never shipped inside a client app.
+
 ## Known Limitations
 
-- The Groq API key is loaded from a local `.env` file for this class demo.
+- The Groq API key is loaded from a local `.env` file for this class demo and is bundled only into local/internal release builds. The key is not committed to GitHub.
 - For production, AI requests should go through a backend or cloud function so API keys are never bundled inside a client app.
 - Firebase Storage image uploads are disabled/avoided for the Spark demo.
 - The app focuses on Firebase Auth, Firestore, and Groq itinerary generation.
